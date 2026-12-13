@@ -1,7 +1,22 @@
+import os, sys
 from unittest import IsolatedAsyncioTestCase
+
+from .clients import clients, Params
+
 from wikipya import Wikipya
 from parameterized import parameterized
-from .clients import clients, Params
+
+
+IGNORE_WIKIPEDIA = os.environ.get("DONT_IGNORE_WIKIPEDIA", "0") != "1"
+WIKIPEDIA = (
+    dict(input=[clients[0]])
+    if not IGNORE_WIKIPEDIA else
+    dict(input=[], skip_on_empty=True)
+)
+
+if IGNORE_WIKIPEDIA:
+    clients = clients[1:]
+
 
 
 class Test(IsolatedAsyncioTestCase):
@@ -27,13 +42,13 @@ class Test(IsolatedAsyncioTestCase):
         )
         assert len(results) == params.search_limit
 
-    @parameterized.expand([clients[0]])
+    @parameterized.expand([clients[1 - IGNORE_WIKIPEDIA]])
     async def test_search_with_description(self, client: Wikipya, params: Params):
         results = await client.search_with_description(
-            "анкап", limit=params.search_limit
+            "марипоза", limit=params.search_limit
         )
 
-        assert results[0].title == "Анархо-капитализм"
+        assert results[0].title == "Военная база Марипоза"
         assert len(results) == params.search_limit
 
     @parameterized.expand(clients)
@@ -41,12 +56,12 @@ class Test(IsolatedAsyncioTestCase):
         results = await client.opensearch(params.search_query, params.search_limit)
         assert len(results) == params.search_limit
 
-    @parameterized.expand([clients[0]])
+    @parameterized.expand(**WIKIPEDIA)
     async def test_get_page_name(self, client: Wikipya, params: Params):
         name = await client.get_page_name(8000432)
         assert name == "Патрик Тёрнер"
 
-    @parameterized.expand([clients[0]])
+    @parameterized.expand(**WIKIPEDIA)
     async def test_summary(self, client: Wikipya, params: Params):
         await client.summary("Патрик Тёрнер")
 
@@ -66,11 +81,11 @@ class Test(IsolatedAsyncioTestCase):
         page_id, title = await client.check_page(params.search_query)
         assert page_id == params.search_query_id
 
-    @parameterized.expand([clients[1]])
+    @parameterized.expand([clients[1 - IGNORE_WIKIPEDIA]])
     async def test_fetch_all(self, client: Wikipya, params: Params):
         await client.fetch_all("Марипоза")
 
-    @parameterized.expand([clients[4]])
+    @parameterized.expand([clients[4 - IGNORE_WIKIPEDIA]])
     async def test_inline_image_fetch(self, client: Wikipya, params: Params):
         page = await client.page("blood")
         image = page.fetch_image()

@@ -1,7 +1,6 @@
 from typing import Optional
 
 from pydantic import BaseModel, Field
-from tghtml import TgHTML
 
 from .section import Section
 
@@ -17,10 +16,9 @@ class Page(BaseModel):
 
     @property
     def parsed(self):
-        if (html := TgHTML(self.text, self.tag_blocklist or []).parsed) == "":
-            html = TgHTML(self.text, self.tag_blocklist, enable_preprocess=False).parsed
+        from tghtml import TgHTML
 
-        return html
+        return TgHTML(self.text, self.tag_blocklist or []).parsed
 
     @property
     def fixed(self):

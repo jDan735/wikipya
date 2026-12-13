@@ -1,4 +1,4 @@
-TAG_BLOCKLIST = [
+TAG_BLOCKLIST = (
     "ol.references",
     ".reference",
     "link",
@@ -17,7 +17,7 @@ TAG_BLOCKLIST = [
     ".noprint",
     "span#w4g_rb_area-1",
     "p.caption",
-]
+)
 
 
 DEFAULT_PARAMS: dict[str, str | int] = {

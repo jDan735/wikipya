@@ -1,11 +1,10 @@
 import re
 
-from pydantic.dataclasses import dataclass
+from msgspec import Struct
 from typing import Optional
 
 
-@dataclass
-class MediawikiUrl:
+class MediawikiUrl(Struct, frozen=True):
     base_url: str = "https://{lang}.wikipedia.org/w/api.php"
     lang: Optional[str] = "ru"
     prefix: str = "/w"

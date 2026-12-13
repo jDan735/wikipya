@@ -26,4 +26,5 @@ __all__ = (
     "Summary",
     "Section",
     "Suggestion",
+    "SuggestionRaw",
 )

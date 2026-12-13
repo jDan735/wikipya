@@ -9,10 +9,10 @@ class SuggestionRaw(Struct, frozen=True, kw_only=True):
     images: dict[str, str | None]
 
     @property
-    def prettify(self) -> list[Suggestion]:
+    def prettify(self) -> list["Suggestion"]:
         return [
             Suggestion(
-                page_id=(id := self.ids["name"]),
+                page_id=(id := self.ids[name]),
                 title=name,
                 image=self.images[str(id)]
             )

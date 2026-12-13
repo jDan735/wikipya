@@ -1,3 +1,4 @@
+# type: ignore
 from ..exceptions import NotFound
 from ..models.suggestion import Suggestion
 

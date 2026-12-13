@@ -1,21 +1,21 @@
 from functools import cached_property
 from typing import Optional
-from pydantic import BaseModel, Field, RootModel, AliasChoices
-from pydantic import HttpUrl
 
+from msgspec import Struct, field
+from .image import Image
 
-Redirect = RootModel[str]
+Redirect = str
 
 
 def to_key(x: str) -> str:
     return x.title().replace(" ", "_")
 
 
-class Suggestion(BaseModel):
-    page_id: int = Field(validation_alias=AliasChoices("pageid", "page_id"))
-    image: Optional[HttpUrl] = None
+class Suggestion(Struct, frozen=True, kw_only=True):
+    page_id: int = field(name="pageid")
+    image: Optional[Image] = None
 
-    key_: Optional[str] = Field(default=None, repr=None)  # type: ignore
+    key_: Optional[str] = field(default=None)
     title: str
 
     description: Optional[str] = None
@@ -28,4 +28,4 @@ class Suggestion(BaseModel):
         return to_key(self.title)
 
 
-QuickSearchResults = RootModel[list[Suggestion]]
+QuickSearchResults = list[Suggestion]

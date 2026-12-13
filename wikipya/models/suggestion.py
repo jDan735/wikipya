@@ -5,7 +5,6 @@ class SuggestionRaw(Struct, frozen=True, kw_only=True):
     query: str
     ids: dict[str, int]
     suggestions: list[str]
-    redirects: list[str]
     images: dict[str, str | None]
 
     @property

@@ -119,7 +119,6 @@ class AiohttpClient(Struct):
 
         text = await res.text()
 
-        _: Any = json.decode(text, type=type)
         try:
             _: Any = json.decode(text, type=type)
         except DecodeError:

@@ -66,9 +66,9 @@ class Test(IsolatedAsyncioTestCase):
         page_id, title = await client.check_page(params.search_query)
         assert page_id == params.search_query_id
 
-    @parameterized.expand([clients[0]])
+    @parameterized.expand([clients[1]])
     async def test_fetch_all(self, client: Wikipya, params: Params):
-        await client.fetch_all("Патрик Тёрнер")
+        await client.fetch_all("Марипоза")
 
     @parameterized.expand([clients[4]])
     async def test_inline_image_fetch(self, client: Wikipya, params: Params):

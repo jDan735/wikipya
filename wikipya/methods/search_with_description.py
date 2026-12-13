@@ -1,4 +1,3 @@
-from msgspec import Struct, field, json
 from ..models import SearchWithDescription, SearchResultWithDescription
 from ..exceptions import NotFound
 

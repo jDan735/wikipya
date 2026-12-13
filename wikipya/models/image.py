@@ -6,4 +6,3 @@ class Image(Struct, frozen=True):
     source: str
     width: Optional[int] = None
     height: Optional[int] = None
-

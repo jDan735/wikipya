@@ -11,11 +11,14 @@ class SearchResult(Struct, frozen=True):
     size: Optional[int] = None
     page_id: Optional[int] = field(name="pageid", default=None)
 
+
 class SearchEntries(Struct, frozen=True):
     search: list[SearchResult]
 
+
 class Search(Struct, frozen=True):
     query: SearchEntries
+
 
 # ====== Search with description ======
 class SearchResultWithDescription(Struct, frozen=True, kw_only=True):
@@ -28,8 +31,10 @@ class SearchResultWithDescription(Struct, frozen=True, kw_only=True):
         name="descriptionsource", default=None
     )
 
+
 class QueryPages(Struct, frozen=True):
     pages: list[SearchResultWithDescription]
+
 
 class SearchWithDescription(Struct, frozen=True):
     query: QueryPages

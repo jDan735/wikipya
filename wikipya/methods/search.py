@@ -1,5 +1,5 @@
 from ..exceptions import NotFound
-from ..models.suggestion import QuickSearchResults, Suggestion
+from ..models.search import Search, SearchResult
 
 from typing import TYPE_CHECKING
 
@@ -8,13 +8,20 @@ if TYPE_CHECKING:
 
 
 async def search(
-    self: "MediaWikiAbstract", query: str, limit: int = 1, prop: str = "snippet"
-) -> list[Suggestion]:
-    _, json = await self.get(list="search", srsearch=query, srlimit=limit, srprop=prop)
+    self: "MediaWikiAbstract",
+    query: str,
+    limit: int = 1,
+    prop: str = "snippet",
+) -> list[SearchResult]:
+    _, res = await self.get(
+        list="search",
+        srsearch=query,
+        srlimit=limit,
+        srprop=prop,
+        type=Search,
+    )
 
-    results = QuickSearchResults.model_validate(json["query"]["search"]).root
-
-    if len(results) == 0:
+    if len(results := res.query.search) == 0:
         raise NotFound("Search can't find anything on your request")
     else:
         return results

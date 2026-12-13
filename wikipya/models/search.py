@@ -1,14 +1,21 @@
+from msgspec import Struct, field
 from pydantic import BaseModel, Field, RootModel
 from typing import Optional
 
 from .image import Image
 
 
-class SearchResult(BaseModel):
+class SearchResult(Struct, frozen=True):
     title: str
     snippet: Optional[str] = None
     size: Optional[int] = None
-    page_id: Optional[int] = Field(None, alias="pageid")
+    page_id: Optional[int] = field(name="pageid", default=None)
+
+class SearchEntries(Struct, frozen=True):
+    search: list[SearchResult]
+
+class Search(Struct, frozen=True):
+    query: SearchEntries
 
 
 class SearchResultWithDescripion(BaseModel):
@@ -20,5 +27,4 @@ class SearchResultWithDescripion(BaseModel):
     description_source: Optional[str] = Field(None, alias="descriptionsource")
 
 
-Search = RootModel[list[SearchResult]]
 SearchWithDescription = RootModel[list[SearchResultWithDescripion]]

@@ -1,11 +1,7 @@
 from msgspec import Struct, field
 from typing import Optional
 
-
-class Image(Struct, frozen=True):
-    source: str
-    width: Optional[int] = None
-    height: Optional[int] = None
+from .image import Image
 
 
 class DesktopUrls(Struct, frozen=True):

@@ -1,4 +1,5 @@
-from ..models import SearchWithDescription, SearchResultWithDescripion
+from msgspec import Struct, field, json
+from ..models import SearchWithDescription, SearchResultWithDescription
 from ..exceptions import NotFound
 
 from typing import TYPE_CHECKING
@@ -9,8 +10,8 @@ if TYPE_CHECKING:
 
 async def search_with_description(
     self: "MediaWikiAbstract", query: str, limit: int = -1, pithumbsize: int = 200
-) -> list[SearchResultWithDescripion]:
-    _, json = await self.get(
+) -> list[SearchResultWithDescription]:
+    _, res = await self.get(
         generator="prefixsearch",
         prop="pageprops|pageimages|description",
         redirects="",
@@ -21,10 +22,10 @@ async def search_with_description(
         gpssearch=query,
         gpsnamespace=0,
         gpslimit=limit,
+        type=SearchWithDescription,
     )
 
-    results_raw = sorted(json["query"]["pages"], key=lambda x: x["index"])
-    results = SearchWithDescription.model_validate(results_raw).root
+    results = sorted(res.query.pages, key=lambda x: x.index)
 
     if len(results) == 0:
         raise NotFound("Search can't find anything on your request")

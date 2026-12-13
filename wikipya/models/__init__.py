@@ -3,7 +3,7 @@ from .image import Image
 from .search import (
     Search,
     SearchResult,
-    SearchResultWithDescripion,
+    SearchResultWithDescription,
     SearchWithDescription,
 )
 from .opensearch import OpenSearch, OpenSearchResult
@@ -18,7 +18,7 @@ __all__ = (
     "Image",
     "Search",
     "SearchResult",
-    "SearchResultWithDescripion",
+    "SearchResultWithDescription",
     "SearchWithDescription",
     "OpenSearch",
     "OpenSearchResult",

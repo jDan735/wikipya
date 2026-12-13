@@ -1,8 +1,9 @@
-from pydantic import BaseModel
+from msgspec import Struct
 from typing import Optional
 
 
-class Image(BaseModel):
+class Image(Struct, frozen=True):
     source: str
     width: Optional[int] = None
     height: Optional[int] = None
+

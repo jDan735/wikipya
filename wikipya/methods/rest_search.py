@@ -1,4 +1,3 @@
-# type: ignore
 from ..exceptions import NotFound
 from ..models.suggestion import Suggestion
 
@@ -29,7 +28,7 @@ async def rest_search(
         for page in json["pages"]
     ]
 
-    results = QuickSearchResults.model_validate(__).root
+    results = QuickSearchResults.model_validate(__).root  # noqa
 
     if len(results) == 0:
         raise NotFound("Search can't find anything on your request")

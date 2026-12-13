@@ -10,7 +10,7 @@ from .opensearch import OpenSearch, OpenSearchResult
 from .url import MediawikiUrl
 from .summary import Summary
 from .section import Section
-from .suggestion import QuickSearchResults, Suggestion, Redirect
+from .suggestion import Suggestion, SuggestionRaw
 
 
 __all__ = (
@@ -25,7 +25,5 @@ __all__ = (
     "MediawikiUrl",
     "Summary",
     "Section",
-    "QuickSearchResults",
     "Suggestion",
-    "Redirect",
 )

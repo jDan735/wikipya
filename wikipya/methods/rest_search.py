@@ -1,5 +1,5 @@
 from ..exceptions import NotFound
-from ..models.suggestion import QuickSearchResults, Suggestion
+from ..models.suggestion import Suggestion
 
 from typing import TYPE_CHECKING
 
@@ -13,6 +13,7 @@ async def rest_search(
     limit: int = 1,
     prop: str = "",
 ) -> list[Suggestion]:
+    raise NotImplementedError
     _, json = await self.get(
         self.url.cleaned + "/w/rest.php/v1/search/title",
         q=query,

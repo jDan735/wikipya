@@ -8,7 +8,7 @@
 from ..exceptions import NotFound
 
 from typing import TYPE_CHECKING
-from ..models import Suggestion, QuickSearchResults
+from ..models import Suggestion, SuggestionRaw
 
 if TYPE_CHECKING:
     from ..clients import MediaWikiAbstract
@@ -17,7 +17,7 @@ if TYPE_CHECKING:
 async def fandom_search(
     self: "MediaWikiAbstract", query: str, limit: int = 1
 ) -> list[Suggestion]:
-    _, json = await self.get(
+    _, res = await self.get(
         url=self.url.url.replace("api.php", "wikia.php"),
         query=query,
         limit=limit,
@@ -25,19 +25,10 @@ async def fandom_search(
         controller="UnifiedSearchSuggestions",
         method="getSuggestions",
         scope="internal",
+        type=SuggestionRaw,
     )
 
-    if len(json["suggestions"]) == 0:
+    if len(res.suggestions) == 0:
         raise NotFound("Search can't find anything on your request")
 
-    sugs: list[Suggestion] = []
-
-    for name in json["suggestions"]:
-        id = json["ids"][name]
-        image = json["images"][str(id)]
-
-        sugs.append(Suggestion(page_id=id, title=name, image=image))
-
-    results = QuickSearchResults(sugs[:limit])  # type: ignore
-
-    return results.root
+    return res.prettify[:limit]

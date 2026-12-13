@@ -1,31 +1,26 @@
-from functools import cached_property
-from typing import Optional
-
-from msgspec import Struct, field
-from .image import Image
-
-Redirect = str
+from msgspec import Struct
 
 
-def to_key(x: str) -> str:
-    return x.title().replace(" ", "_")
+class SuggestionRaw(Struct, frozen=True, kw_only=True):
+    query: str
+    ids: dict[str, int]
+    suggestions: list[str]
+    redirects: list[str]
+    images: dict[str, str | None]
+
+    @property
+    def prettify(self) -> list[Suggestion]:
+        return [
+            Suggestion(
+                page_id=(id := self.ids["name"]),
+                title=name,
+                image=self.images[str(id)]
+            )
+            for name in self.suggestions
+        ]
 
 
-class Suggestion(Struct, frozen=True, kw_only=True):
-    page_id: int = field(name="pageid")
-    image: Optional[Image] = None
-
-    key_: Optional[str] = field(default=None)
+class Suggestion(Struct, frozen=True):
+    page_id: int
     title: str
-
-    description: Optional[str] = None
-
-    @cached_property
-    def key(self) -> str:
-        if self.key_:
-            return self.key_
-
-        return to_key(self.title)
-
-
-QuickSearchResults = list[Suggestion]
+    image: str | None = None

@@ -1,4 +1,4 @@
-import os, sys
+import os
 from unittest import IsolatedAsyncioTestCase
 
 from .clients import clients, Params
@@ -16,7 +16,6 @@ WIKIPEDIA = (
 
 if IGNORE_WIKIPEDIA:
     clients = clients[1:]
-
 
 
 class Test(IsolatedAsyncioTestCase):

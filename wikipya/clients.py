@@ -29,7 +29,7 @@ class HttpxClient(Struct):
     url: MediawikiUrl
     timeout: Optional[int] = 5
 
-    tag_blocklist: tuple[str] = field(default=TAG_BLOCKLIST)
+    tag_blocklist: tuple[str, ...] = field(default=TAG_BLOCKLIST)
     default_params: dict[str, str | int] = field(
         default_factory=lambda: DEFAULT_PARAMS)
 
@@ -81,7 +81,7 @@ class AiohttpClient(Struct):
     url: MediawikiUrl
     timeout: Optional[int] = 5
 
-    tag_blocklist: tuple[str] = field(default=TAG_BLOCKLIST)
+    tag_blocklist: tuple[str, ...] = field(default=TAG_BLOCKLIST)
     default_params: dict[str, str | int] = field(
         default_factory=lambda: DEFAULT_PARAMS)
 

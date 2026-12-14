@@ -39,7 +39,7 @@ class HttpxClient(Struct):
 
     fetch_image_from_page: bool = False
 
-    def model_post_init(self, __context: Any) -> None:
+    def __post_init__(self) -> None:
         if self.automatic_session_open:
             self.open()
 
@@ -91,7 +91,7 @@ class AiohttpClient(Struct):
 
     fetch_image_from_page: bool = False
 
-    def model_post_init(self, __context: Any) -> None:
+    def __post_init__(self) -> None:
         if self.automatic_session_open:
             self.open()
 

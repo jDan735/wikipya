@@ -29,7 +29,7 @@ class HttpxClient(BaseModel):
     url: MediawikiUrl
     timeout: Optional[int] = 5
 
-    tag_blocklist: list[str] = Field(repr=False, default=TAG_BLOCKLIST)
+    tag_blocklist: tuple[str] = Field(repr=False, default=TAG_BLOCKLIST)
     default_params: dict[str, str | int] = Field(repr=False, default=DEFAULT_PARAMS)
 
     client: Any | None = None
@@ -80,7 +80,7 @@ class AiohttpClient(BaseModel):
     url: MediawikiUrl
     timeout: Optional[int] = 5
 
-    tag_blocklist: list[str] = Field(repr=False, default=TAG_BLOCKLIST)
+    tag_blocklist: tuple[str] = Field(repr=False, default=TAG_BLOCKLIST)
     default_params: dict[str, str | int] = Field(repr=False, default=DEFAULT_PARAMS)
 
     session: Optional[Any] = None

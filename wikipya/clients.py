@@ -8,7 +8,7 @@ except ModuleNotFoundError:
     http_client = "aiohttp"
 
 from typing import Any, Optional
-from pydantic import BaseModel, Field
+from msgspec import Struct, field
 
 from .models import MediawikiUrl
 from .constants import TAG_BLOCKLIST, DEFAULT_PARAMS
@@ -25,12 +25,13 @@ HEADERS: dict[str, str] = {
 }
 
 
-class HttpxClient(BaseModel):
+class HttpxClient(Struct):
     url: MediawikiUrl
     timeout: Optional[int] = 5
 
-    tag_blocklist: tuple[str, ...] = Field(repr=False, default=TAG_BLOCKLIST)
-    default_params: dict[str, str | int] = Field(repr=False, default=DEFAULT_PARAMS)
+    tag_blocklist: tuple[str, ...] = field(default=TAG_BLOCKLIST)
+    default_params: dict[str, str | int] = field(
+        default_factory=lambda: DEFAULT_PARAMS)
 
     client: Any | None = None
     automatic_session_open: bool = True
@@ -38,7 +39,7 @@ class HttpxClient(BaseModel):
 
     fetch_image_from_page: bool = False
 
-    def model_post_init(self, __context: Any) -> None:
+    def __post_init__(self) -> None:
         if self.automatic_session_open:
             self.open()
 
@@ -76,12 +77,13 @@ class HttpxClient(BaseModel):
         )
 
 
-class AiohttpClient(BaseModel):
+class AiohttpClient(Struct):
     url: MediawikiUrl
     timeout: Optional[int] = 5
 
-    tag_blocklist: tuple[str, ...] = Field(repr=False, default=TAG_BLOCKLIST)
-    default_params: dict[str, str | int] = Field(repr=False, default=DEFAULT_PARAMS)
+    tag_blocklist: tuple[str, ...] = field(default=TAG_BLOCKLIST)
+    default_params: dict[str, str | int] = field(
+        default_factory=lambda: DEFAULT_PARAMS)
 
     session: Optional[Any] = None
     automatic_session_open: bool = True
@@ -89,7 +91,7 @@ class AiohttpClient(BaseModel):
 
     fetch_image_from_page: bool = False
 
-    def model_post_init(self, __context: Any) -> None:
+    def __post_init__(self) -> None:
         if self.automatic_session_open:
             self.open()
 

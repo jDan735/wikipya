@@ -1,10 +1,10 @@
-from pydantic import BaseModel, Field
+from msgspec import Struct, field
 
 
-class Section(BaseModel):
-    title: str = Field(alias="line")
+class Section(Struct):
+    title: str = field(name="line")
     number: str
     index: int
     level: str
-    from_title: str = Field(alias="fromtitle")
-    bytes_offset: int = Field(alias="byteoffset")
+    from_title: str = field(name="fromtitle")
+    bytes_offset: int = field(name="byteoffset")

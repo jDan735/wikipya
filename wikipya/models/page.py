@@ -1,18 +1,18 @@
 from typing import Optional
 
-from pydantic import BaseModel, Field
+from msgspec import Struct, field
 
 from .section import Section
 
 
-class Page(BaseModel):
+class Page(Struct, frozen=True, kw_only=True):
     title: str
     pageid: Optional[int] = None
 
     text: Optional[str]
     sections: Optional[list[Section]] = None
 
-    tag_blocklist: Optional[list] = Field(None, repr=False)
+    tag_blocklist: Optional[list] = field(default=None)
 
     @property
     def parsed(self):

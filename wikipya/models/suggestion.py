@@ -1,31 +1,25 @@
-from functools import cached_property
-from typing import Optional
-from pydantic import BaseModel, Field, RootModel, AliasChoices
-from pydantic import HttpUrl
+from msgspec import Struct
 
 
-Redirect = RootModel[str]
+class SuggestionRaw(Struct, frozen=True, kw_only=True):
+    query: str
+    ids: dict[str, int]
+    suggestions: list[str]
+    images: dict[str, str | None]
+
+    @property
+    def prettify(self) -> list["Suggestion"]:
+        return [
+            Suggestion(
+                page_id=(id := self.ids[name]),
+                title=name,
+                image=self.images[str(id)]
+            )
+            for name in self.suggestions
+        ]
 
 
-def to_key(x: str) -> str:
-    return x.title().replace(" ", "_")
-
-
-class Suggestion(BaseModel):
-    page_id: int = Field(validation_alias=AliasChoices("pageid", "page_id"))
-    image: Optional[HttpUrl] = None
-
-    key_: Optional[str] = Field(default=None, repr=None)  # type: ignore
+class Suggestion(Struct, frozen=True):
+    page_id: int
     title: str
-
-    description: Optional[str] = None
-
-    @cached_property
-    def key(self) -> str:
-        if self.key_:
-            return self.key_
-
-        return to_key(self.title)
-
-
-QuickSearchResults = RootModel[list[Suggestion]]
+    image: str | None = None

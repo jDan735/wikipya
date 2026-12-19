@@ -2,6 +2,7 @@ import contextlib
 from ..models import Page
 from .lib import query2param
 
+from msgspec import convert
 
 from typing import TYPE_CHECKING
 
@@ -34,8 +35,6 @@ async def page(
         text += json["parse"]["text"]
 
     json["parse"]["text"] = text
+    json["parse"]["tag_blocklist"] = self.tag_blocklist
 
-    page = Page.model_validate(json["parse"])
-    page.tag_blocklist = self.tag_blocklist
-
-    return page
+    return convert(json["parse"], Page)

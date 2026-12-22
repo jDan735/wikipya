@@ -1,6 +1,6 @@
 import contextlib
 from ..models import Page
-from .exceptions import ParseError
+from ..exceptions import ParseError
 from .lib import query2param
 
 from msgspec import convert

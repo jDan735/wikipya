@@ -1,5 +1,6 @@
 import contextlib
 from ..models import Page
+from .exceptions import ParseError
 from .lib import query2param
 
 from msgspec import convert
@@ -26,13 +27,20 @@ async def page(
             section=i,
             prop=prop,
             redirects="true",
+            raw=True,
             **query2param(query),
         )
 
         with contextlib.suppress(Exception):
             json["parse"]["text"] = json["parse"]["text"]["*"]
 
-        text += json["parse"]["text"]
+        try:
+            text += json["parse"]["text"]
+        except KeyError:
+            if text == "":
+                raise ParseError("Page is probably empty, or other problem")
+            else:
+                break
 
     json["parse"]["text"] = text
     json["parse"]["tag_blocklist"] = self.tag_blocklist

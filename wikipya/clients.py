@@ -106,6 +106,7 @@ class AiohttpClient(Struct):
         url: Optional[str] = None,
         close_me: bool = True,
         type: Any = Any,
+        raw: bool = False,
         **params: Any
     ) -> tuple[aiohttp.Response, Any]:
         if url and not url.startswith("http"):
@@ -127,7 +128,7 @@ class AiohttpClient(Struct):
             except Exception:
                 raise ValueError(text)
 
-        if isinstance(_, dict) and (error := _.get("error")):
+        if not raw and isinstance(_, dict) and (error := _.get("error")):
             raise ParseError(f"{error['code']}: {error['info']}")
 
         if self.automatic_session_close:

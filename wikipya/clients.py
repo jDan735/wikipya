@@ -124,11 +124,11 @@ class AiohttpClient(Struct):
         except DecodeError:
             try:
                 _ = json.decode(text)
-
-                if error := _.get("error"):
-                    raise ParseError(f"{error['code']}: {error['info']}")
             except Exception:
                 raise ValueError(text)
+
+        if isinstance(_, dict) and (error := _.get("error")):
+            raise ParseError(f"{error['code']}: {error['info']}")
 
         if self.automatic_session_close:
             await self.session.close()

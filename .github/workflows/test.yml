@@ -24,4 +24,4 @@ jobs:
       run: python -m pip install ".[dev,fetch-images]"
 
     - name: Run unit tests
-      run: python -m unittest tests/basic_tests.py
+      run: make test

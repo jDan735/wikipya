@@ -13,11 +13,6 @@ dependencies = [
     "msgspec>=0.20.0",
 ]
 
-[tool.pdm.scripts]
-test = {cmd = "python -m unittest tests/basic_tests.py"}
-tree = {cmd = "pdm list --tree"}
-lint = {cmd = "pdm run flake8 --exclude .venv"}
-
 [tool.flake8]
 application-import-names = ["wikipya", "types"]
 

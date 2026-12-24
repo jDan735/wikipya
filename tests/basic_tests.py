@@ -1,7 +1,7 @@
 import os
 from unittest import IsolatedAsyncioTestCase
 
-from .clients import clients, Params
+from tests.clients import clients, Params
 
 from wikipya import Wikipya
 from parameterized import parameterized
@@ -89,7 +89,7 @@ class Test(IsolatedAsyncioTestCase):
         page = await client.page("blood")
         image = page.fetch_image()
 
-        assert (
-            image.source ==
+        self.assertEqual(
+            image.source,
             "/images/thumb/2/2c/Blood_artwork.jpg/440px-Blood_artwork.jpg"
         )

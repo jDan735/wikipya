@@ -37,7 +37,7 @@ async def fetch_all(
     except Exception:
         image = None
 
-    if close_session:
+    if close_session and not self._context_depth:
         await self.close()
 
     return page, image, result.link

@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 try:
     import httpx
 
@@ -50,9 +52,15 @@ class HttpxClient(Struct):
             http2=True,
         )
 
+    def _is_closed(self) -> bool:
+        return self.client is None or self.client.is_closed
+
     async def get(
         self, url: Optional[str] = None, type: Any = Any, **params: Any
     ) -> tuple[httpx.Response, Any]:
+        if url and not url.startswith("http"):
+            url = self.url.cleaned + url
+
         res: httpx.Response = await self.client.get(
             str(url or self.url),
             params={**self.default_params, **params},
@@ -64,12 +72,14 @@ class HttpxClient(Struct):
         except DecodeError:
             raise ValueError("Broken input (not json?)\n" + res.text)
 
-        if error := _.get("error"):
+        if isinstance(_, dict) and (error := _.get("error")):
             raise ParseError(f"{error['code']}: {error['info']}")
 
         return res, _
 
-    async def close(self): ...
+    async def close(self) -> None:
+        if not self._is_closed():
+            await self.client.aclose()
 
     async def get_html(self, url: Optional[str] = None, **params: Any):
         return await self.client.get(
@@ -100,6 +110,9 @@ class AiohttpClient(Struct):
             timeout=aiohttp.ClientTimeout(self.timeout),
             headers=HEADERS,
         )
+
+    def _is_closed(self) -> bool:
+        return self.session is None or self.session.closed
 
     async def get(
         self,
@@ -156,8 +169,24 @@ class AiohttpClient(Struct):
         return res, _
 
 
-class BaseClient(HttpxClient if http_client == "httpx" else AiohttpClient):
-    ...
+class BaseClient(HttpxClient if http_client == "httpx" else AiohttpClient, dict=True):
+    # Keep context state out of the public msgspec fields.
+    _context_depth = 0
+
+    async def __aenter__(self):
+        if self._context_depth == 0:
+            if self._is_closed():
+                self.open()
+            self._previous_auto_close = self.automatic_session_close
+            self.automatic_session_close = False
+        self._context_depth += 1
+        return self
+
+    async def __aexit__(self, exc_type, exc_value, traceback) -> None:
+        self._context_depth -= 1
+        if self._context_depth == 0:
+            self.automatic_session_close = self._previous_auto_close
+            await self.close()
 
 
 class MediaWiki(BaseClient):

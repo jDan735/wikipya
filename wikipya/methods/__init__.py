@@ -11,6 +11,7 @@ from .search_with_description import search_with_description
 from .rest_search import rest_search
 from .fd_search import fandom_search
 from .fa_facade_search import fandom_facade_search
+from .wp_page import wp_page
 
 
 __all__ = (
@@ -27,4 +28,5 @@ __all__ = (
     "rest_search",
     "fandom_search",
     "fandom_facade_search",
+    "wp_page",
 )

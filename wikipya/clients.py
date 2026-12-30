@@ -177,6 +177,7 @@ class MediaWiki(BaseClient):
 class Wikipedia(MediaWiki):
     from .methods import summary
     from .methods import rest_search
+    from .methods import wp_page as page
 
 
 class Fandom(MediaWiki):

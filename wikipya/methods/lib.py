@@ -11,3 +11,8 @@ def query2param(query: Union[str, int, SearchResult]) -> Any:
         return {"pageid": query.pageid}  # type: ignore
     else:
         return {"page": query.title}  # type: ignore
+
+
+def find_tag(tag: str, text: str) -> str:
+    if (start := text.find(f"<{tag}>")) and (end := text.find(f"</{tag}>")):
+        return text[start + (len(tag) + 2): end]

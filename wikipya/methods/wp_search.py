@@ -7,7 +7,7 @@ if TYPE_CHECKING:
     from ..clients import MediaWikiAbstract
 
 
-async def rest_search(
+async def wp_search(
     self: "MediaWikiAbstract",
     query: str,
     limit: int = 1,

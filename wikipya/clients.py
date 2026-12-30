@@ -178,8 +178,8 @@ class MediaWiki(BaseClient):
 
 
 class Wikipedia(MediaWiki):
-    from .methods import summary
-    from .methods import rest_search
+    from .methods import wp_summary as summary
+    from .methods import wp_search
     from .methods import wp_page as page
 
 
@@ -199,7 +199,7 @@ class MediaWikiAbstract(BaseClient):
         page,
         search,
         search as legacy_search,
-        summary,
+        wp_summary as summary,
         sections,
         search_with_description,
         fandom_search,

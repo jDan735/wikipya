@@ -6,7 +6,7 @@ if TYPE_CHECKING:
     from ..clients import MediaWikiAbstract
 
 
-async def summary(self: "MediaWikiAbstract", title: str) -> Summary:
+async def wp_summary(self: "MediaWikiAbstract", title: str) -> Summary:
     _, res = await self.get(
         f"/api/rest_v1/page/summary/{title}",
         type=Summary,

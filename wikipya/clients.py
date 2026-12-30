@@ -142,6 +142,9 @@ class AiohttpClient(Struct):
     async def get_html(
         self, url: Optional[str] = None, close_me: bool = True, **params: Any
     ) -> tuple[aiohttp.Response, Any]:
+        if url and not url.startswith("http"):
+            url = self.url.cleaned + url
+
         res: aiohttp.Response = await self.session.get(
             str(url or self.url),
             params={**self.default_params, **params},

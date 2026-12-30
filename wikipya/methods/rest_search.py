@@ -15,7 +15,7 @@ async def rest_search(
 ) -> list[Suggestion]:
     raise NotImplementedError
     _, json = await self.get(
-        self.url.cleaned + "/w/rest.php/v1/search/title",
+        "/w/rest.php/v1/search/title",
         q=query,
         limit=limit,
     )

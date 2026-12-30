@@ -19,10 +19,7 @@ async def wp_page(
             "Wikipedia's REST API does not support section retriewing"
         )
 
-    _, res = await self.get_html(
-        self.url.cleaned +
-        f"/api/rest_v1/page/mobile-html/{query}"
-    )
+    _, res = await self.get_html(f"/api/rest_v1/page/mobile-html/{query}")
 
     return Page(title=find_tag("title", res), text=res,
                 tag_blocklist=self.tag_blocklist)

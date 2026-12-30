@@ -62,8 +62,8 @@ class Test(IsolatedAsyncioTestCase):
 
     @parameterized.expand(**WIKIPEDIA)
     async def test_page(self, client: Wikipya, params: Params):
-        a = await client.page("Патрик Тёрнер")
-        print(a.title)
+        page = await client.page("Патрик Тёрнер")
+        assert page.title == "Тёрнер, Патрик"
 
     @parameterized.expand(**WIKIPEDIA)
     async def test_summary(self, client: Wikipya, params: Params):

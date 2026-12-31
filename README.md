@@ -44,6 +44,9 @@ image = await wiki.image(page.title)  # may not work in non-wikipedia services, 
 print(image.source)    # Image url
 print(image.width)     # Image width
 print(image.height)    # Image height
+
+# Or request a file directly, with a preferred thumbnail width
+image = await Wikipya(lang="en").image("File:Example.jpg", pithumbsize=300)
 ```
 
 ## 🎉 Features

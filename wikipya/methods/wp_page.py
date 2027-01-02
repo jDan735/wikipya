@@ -10,16 +10,23 @@ if TYPE_CHECKING:
 async def wp_page(
     self: "MediaWikiAbstract",
     query: str,
-    section: Literal[0] = 0,
-    to_section: Literal[0] = 0,
-    prop: str = "text",
+    section: int = 0,
+    to_section: int = 0,
+    prop: Literal["text"] = "text",
 ) -> Page:
-    if section != 0 or to_section != 0:
-        raise NotImplementedError(
-            "Wikipedia's REST API does not support section retriewing"
+    if not self.HTML_CACHE:
+        _, self.HTML_CACHE = (
+            await self.get_html(f"/api/rest_v1/page/mobile-html/{query}")
         )
 
-    _, res = await self.get_html(f"/api/rest_v1/page/mobile-html/{query}")
+    try:
+        from selectolax.lexbor import LexborHTMLParser
 
-    return Page(title=find_tag("title", res), text=res,
+        soup = LexborHTMLParser(self.HTML_CACHE)
+        section = soup.css("section")[section].html
+    except ImportError:
+        print("Selectolax isn't installed, default to all page")
+        section = self.HTML_CACHE
+
+    return Page(title=find_tag("title", self.HTML_CACHE), text=section,
                 tag_blocklist=self.tag_blocklist)

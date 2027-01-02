@@ -4,47 +4,29 @@
 </div><br>
 
 ## 🛠 Usage
+
+Use `async with` to share one HTTP session across requests. The client closes
+the session when you leave the block, even if a request raises an exception.
+
 ```python
-# Import wikipya
+import asyncio
+
 from wikipya import Wikipya
 
-# Create Wikipya object with Wikipedia methods
-wiki = Wikipya(lang="en").get_instance()
 
-# or use other MediaEiki server (or other service, but this is'n fully supported now)
+async def main():
+    async with Wikipya(lang="en") as wiki:
+        results = await wiki.search("CMake")
+        summary = await wiki.summary(results[0].title)
+        print(summary.extract)
 
-wikipya = Wikipya(url="https://ipv6.lurkmo.re/api.php", lurk=True, prefix="").get_instance()
 
-# for use Lurkmore (russian). simple and fast
-
-# Get a pages list from search
-search = await wiki.search("test")
-
-# Get a pages list from opensearch
-opensearch = await wiki.opensearch("test")
-
-# Get page class
-# You can give to wiki.page() search item, title of page, page id
-
-# Search item (supported ONLY by wiki.search)
-page = await wiki.page(search[0])
-
-# Page title
-page = await wiki.page("git")
-
-# Pageid
-page = await wiki.page(800543)
-
-print(page.html)       # Get page html
-print(page.parsed)     # Get html cleared of link, and other non-formating tags
-
-# Get image
-image = await wiki.image(page.title)  # may not work in non-wikipedia services, check true prefix, or create issue
-
-print(image.source)    # Image url
-print(image.width)     # Image width
-print(image.height)    # Image height
+asyncio.run(main())
 ```
+
+Inside the block you can also use `await wiki.opensearch("CMake")`, fetch a
+page by title or ID with `await wiki.page("CMake")` or `await wiki.page(800543)`,
+and look up an image with `await wiki.image("CMake")`.
 
 ## 🎉 Features
 - Full async
